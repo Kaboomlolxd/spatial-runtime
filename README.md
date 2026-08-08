@@ -324,4 +324,11 @@ Spatial Runtime 2.0.0 is beta software. The core scene, persistence,
 transaction, validation, rendering, inspection, and reactive APIs are stable.
 The patch protocol and Studio are experimental.
 
-Released under the [MIT License](LICENSE).
+## Licensing Information
+
+This project is dual-licensed:
+
+- **Non-Commercial / Personal Use:** Free under the [PolyForm Noncommercial License 1.0](LICENSE).
+- **Commercial / Business Use:** A paid commercial license is required to use, integrate, or sell this software for business purposes.
+
+To purchase a commercial license or discuss custom terms, contact jasonshen806@gmail.com.

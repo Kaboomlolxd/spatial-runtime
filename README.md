@@ -328,7 +328,7 @@ The patch protocol and Studio are experimental.
 
 This project is dual-licensed:
 
-- **Non-Commercial / Personal Use:** Free under the [PolyForm Noncommercial License 1.0](LICENSE).
+- **Non-Commercial / Personal Use:** Free under the [PolyForm Noncommercial License 1.0](LICENSE.md).
 - **Commercial / Business Use:** A paid commercial license is required to use, integrate, or sell this software for business purposes.
 
 To purchase a commercial license or discuss custom terms, contact jasonshen806@gmail.com.

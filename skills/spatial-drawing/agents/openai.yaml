@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spatial Drawing"
+  short_description: "Create and maintain semantic spatial drawings"
+  default_prompt: "Use $spatial-drawing to create, render, inspect, and iteratively refine a semantic drawing."

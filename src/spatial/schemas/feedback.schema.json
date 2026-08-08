@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spatial-runtime.dev/schemas/feedback.schema.json",
+  "title": "Spatial Runtime reactive feedback document",
+  "type": "object",
+  "required": ["schema", "schema_version", "workflow", "scene", "warnings", "occupancy", "rendered", "written", "affected_nodes"],
+  "properties": {
+    "schema": {"const": "spatial.feedback"},
+    "schema_version": {"const": 1},
+    "workflow": {"type": "array", "items": {"type": "string"}},
+    "scene": {"type": "object"},
+    "warnings": {"type": "array"},
+    "occupancy": {"type": "string"},
+    "rendered": {"type": "array"},
+    "written": {"type": "array"},
+    "affected_nodes": {"type": "array", "items": {"type": "string"}},
+    "error": {"type": ["object", "null"]}
+  },
+  "additionalProperties": false
+}

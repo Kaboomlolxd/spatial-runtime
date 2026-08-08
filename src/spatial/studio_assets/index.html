@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spatial Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <strong>Spatial Studio</strong>
+        <small id="source-label">Loading drawing…</small>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button id="undo-button" title="Undo session edit">Undo</button>
+      <button id="redo-button" title="Redo session edit">Redo</button>
+      <button id="reload-button" title="Reload canonical Python source">Reload source</button>
+      <a class="button" href="/api/export" download="scene.json">Export snapshot</a>
+    </div>
+    <div id="status-pill" class="status-pill pending">Connecting</div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel hierarchy-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">Scene</span>
+          <h2>Hierarchy</h2>
+        </div>
+        <span id="node-count" class="count">0</span>
+      </div>
+      <label class="search">
+        <span>⌕</span>
+        <input id="search-input" type="search" placeholder="Find a semantic ID">
+      </label>
+      <div class="filters">
+        <label><input type="checkbox" data-role="structural" checked> Structure</label>
+        <label><input type="checkbox" data-role="detail" checked> Detail</label>
+        <label><input type="checkbox" data-role="normal" checked> Normal</label>
+        <label><input type="checkbox" data-role="guide"> Guides</label>
+      </div>
+      <nav id="scene-tree" class="scene-tree" aria-label="Scene nodes"></nav>
+    </aside>
+
+    <section class="stage-column">
+      <div class="stage-toolbar">
+        <div class="segmented">
+          <button id="render-mode" class="active">Render</button>
+          <button id="blueprint-mode">Blueprint</button>
+        </div>
+        <label><input id="diff-toggle" type="checkbox"> Pixel diff</label>
+        <span class="hint">Drag a selected object to move it</span>
+      </div>
+      <div id="stage" class="stage">
+        <div id="svg-host" class="svg-host"></div>
+        <img id="diff-image" class="diff-image" alt="Visual diff overlay">
+        <div id="empty-state" class="empty-state" hidden>
+          <strong>No valid scene</strong>
+          <span>Fix the Python source; Studio will recover automatically.</span>
+        </div>
+      </div>
+      <footer class="stage-footer">
+        <span id="selection-label">No selection</span>
+        <span id="pixel-ratio"></span>
+      </footer>
+    </section>
+
+    <aside class="panel inspector-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">Selection</span>
+          <h2 id="inspector-title">Nothing selected</h2>
+        </div>
+      </div>
+      <div id="inspector-empty" class="inspector-empty">
+        Select an object in the hierarchy or canvas to inspect its semantic state.
+      </div>
+      <div id="inspector-content" hidden>
+        <section class="property-section">
+          <h3>Transform</h3>
+          <div class="inline-fields">
+            <label>Δx <input id="move-x" type="number" value="0" step="1"></label>
+            <label>Δy <input id="move-y" type="number" value="0" step="1"></label>
+            <button id="move-button">Move</button>
+          </div>
+          <div class="inline-fields">
+            <label>Z <input id="z-input" type="number" step="1"></label>
+            <button id="z-button">Set</button>
+            <label class="switch"><input id="visible-input" type="checkbox"> Visible</label>
+          </div>
+        </section>
+        <section class="property-section">
+          <h3>Style</h3>
+          <textarea id="style-input" rows="5" spellcheck="false"></textarea>
+          <button id="style-button">Apply style</button>
+        </section>
+        <section class="property-section">
+          <h3>Editable handles</h3>
+          <div id="handles"></div>
+        </section>
+        <section class="property-section">
+          <h3>Semantic state</h3>
+          <pre id="node-json"></pre>
+        </section>
+      </div>
+      <section class="diagnostics">
+        <div class="panel-heading compact">
+          <div>
+            <span class="eyebrow">Runtime</span>
+            <h2>Diagnostics</h2>
+          </div>
+        </div>
+        <div id="diagnostics-list"></div>
+      </section>
+    </aside>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spatial-runtime.dev/schemas/inspection.schema.json",
+  "title": "Spatial Runtime inspection document",
+  "type": "object",
+  "required": ["schema", "schema_version", "canvas", "nodes", "constraints", "relations", "warnings", "capabilities"],
+  "properties": {
+    "schema": {"const": "spatial.inspection"},
+    "schema_version": {"const": 1},
+    "canvas": {"type": "object"},
+    "nodes": {"type": "array"},
+    "constraints": {"type": "array"},
+    "relations": {"type": "array"},
+    "warnings": {"type": "array"},
+    "capabilities": {"type": "object"}
+  },
+  "additionalProperties": false
+}

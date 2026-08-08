@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spatial-runtime.dev/schemas/patch.schema.json",
+  "title": "Spatial Runtime patch",
+  "type": "object",
+  "required": ["schema", "schema_version", "operations"],
+  "properties": {
+    "schema": {"const": "spatial.patch"},
+    "schema_version": {"const": 1},
+    "label": {"type": "string"},
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": {
+            "enum": [
+              "add_node", "remove_node", "reparent", "move", "move_to",
+              "scale", "rotate", "edit_handles", "set_style", "set_metadata",
+              "set_visibility", "set_role", "set_z", "set_anchor",
+              "add_relation", "remove_relation", "add_constraint", "remove_constraint"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}

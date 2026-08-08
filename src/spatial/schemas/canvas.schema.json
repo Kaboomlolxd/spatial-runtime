@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spatial-runtime.dev/schemas/canvas.schema.json",
+  "title": "Spatial Runtime canvas command document",
+  "type": "object",
+  "required": ["schema", "schema_version", "canvas", "capabilities", "commands"],
+  "properties": {
+    "schema": {"const": "spatial.canvas"},
+    "schema_version": {"const": 1},
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {"width": {"type": "number"}, "height": {"type": "number"}},
+      "additionalProperties": false
+    },
+    "capabilities": {"type": "object"},
+    "commands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op", "id", "type", "z", "style", "role", "guide", "visible", "geometry"]
+      }
+    }
+  },
+  "additionalProperties": false
+}

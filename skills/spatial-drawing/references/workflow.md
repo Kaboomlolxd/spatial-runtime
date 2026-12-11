@@ -43,8 +43,9 @@ clearest local representation, not as a substitute for structure.
 
 Pass `parent=...` explicitly for nested groups and nodes. Assign `z` deliberately
 to overlapping layers: renderers sort globally by `(z, full_id)`, and parent
-group `z` is not inherited by children. Do not rely on lexical ID order for
-visual stacking.
+group `z` is not inherited by children. Component `@layer(z=...)` assigns its
+default `z` to generated descendants, including those in nested groups. Do not
+rely on lexical ID order for visual stacking.
 
 ## 3. Render and view
 
@@ -62,7 +63,7 @@ This produces:
 - `canvas.json`: renderer-neutral commands;
 - `blueprint.svg`: IDs, bounds, frames, anchors, dependencies, relations;
 - `inspection.json`: structured scene state and warnings;
-- `feedback.json`: workflow summary, occupancy, warnings, and affected nodes.
+- `feedback.json`: workflow summary, occupancy, composition, warnings, and affected nodes.
 
 Open/view `render.png` or `render.svg` and `blueprint.svg`. Check composition,
 cropping, layering, unwanted overlap, density, continuity, and whether the

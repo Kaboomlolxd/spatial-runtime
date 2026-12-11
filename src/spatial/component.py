@@ -169,11 +169,12 @@ class Component(Group):
             before = len(self.children)
             method(context)
             for child in self.children[before:]:
-                if child.z == 0:
-                    child.z = spec.z
                 role = getattr(method, "__spatial_role__", None)
-                if role:
-                    child.role = role
+                for descendant in child.walk():
+                    if descendant.z == 0:
+                        descendant.z = spec.z
+                    if role and descendant.role == "normal":
+                        descendant.role = role
             self._materialized_layers.append(spec.name)
         self._materialized = True
         return self

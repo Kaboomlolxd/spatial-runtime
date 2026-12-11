@@ -149,6 +149,7 @@ class StudioSession:
                 ],
                 "last_edit": _edit_document(edit) if edit else None,
                 "changed_pixel_ratio": self.last_changed_pixel_ratio,
+                "composition": scene.composition() if scene else None,
             }
 
     def subscribe(self) -> Queue[dict[str, Any]]:

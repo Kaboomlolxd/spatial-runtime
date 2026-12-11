@@ -35,7 +35,7 @@ class Head(Component):
         self.anchor("right_temple", frame.point(0.78, -0.43))
         self.anchor("face_center", frame.center)
 
-    @layer(z=10)
+    @layer(z=-10)
     def hair_back(self, ctx):
         assert self.frame is not None
         frame = self.frame
@@ -137,7 +137,7 @@ def build_scene() -> Scene:
     head = Head(
         id="head",
         frame=Frame(Point(300, 275), 250, 350),
-        tags={"face", "component"},
+        tags={"face", "component", "focal"},
     )
     drawing.add(head, parent=hero)
 

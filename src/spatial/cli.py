@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from .drawing_cli import add_drawing_parser, run_drawing
 from .runner import ReactiveRunner
 from .scene import Scene
 
@@ -84,12 +85,15 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Open Studio in the default browser",
     )
+    add_drawing_parser(subparsers)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     arguments = parser.parse_args(argv)
+    if arguments.command == "draw":
+        return run_drawing(arguments, parser)
     if arguments.command == "run":
         scene = load_scene(arguments.source)
         if arguments.out:

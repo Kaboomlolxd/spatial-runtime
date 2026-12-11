@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,8 +9,8 @@ description = "An LLM-native persistent spatial drawing runtime"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
-license = "MIT"
-license-files = ["LICENSE"]
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md"]
 authors = [{ name = "Spatial Runtime Contributors" }]
 keywords = ["drawing", "svg", "scene-graph", "llm", "geometry"]
 classifiers = [

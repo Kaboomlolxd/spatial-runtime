@@ -1,0 +1,5 @@
+# Pull the outer sweep in toward the orbit, below the tie and above the tip.
+# Outline 1 on the opaque baseline, from (731,255) to (783,328).
+bend right-twin-tail paint 1 208 303 x[727,785) y[255,331) via 750 280 774 299 stroke 2
+# Clear the short orbit fragment exposed beside the new edge.
+erase backdrop y[269,271) x[745,746)

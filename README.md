@@ -24,6 +24,8 @@ machine-editable scenes that retain their structure after rendering.
   the last good render after an error, and avoid unchanged artifact writes.
 - **Local Studio** — inspect, select, drag, edit, preview, undo, and export a
   scene in the browser.
+- **Composition feedback** — mark a subject with the `focal` tag and get
+  measurable size, margins, palette, and framing hints during each cycle.
 - **Zero runtime dependencies** — install the package without pulling in a
   third-party runtime stack.
 
@@ -93,6 +95,23 @@ Or open the scene in Studio:
 spatial studio drawing.py --open
 ```
 
+## Text drawing workspace
+
+The GitHub checkout includes `spatial draw`, a black-and-white drawing
+workspace for agents. The `.spans` file keeps black, opaque white, and
+transparency addressable on the same pixel grid. Read exact stacks, locate
+contact sites between layers, and preview the pixel changes from an edit.
+
+From the repository root:
+
+```bash
+python -m pip install -e .
+spatial draw examples/hello-earth.spans overview
+spatial draw examples/miku-480p/miku-opaque.spans contacts headset right-twin-tail --paint
+```
+
+[Text drawing guide](docs/text-drawing.md) · [480p Miku example](examples/miku-480p/miku-tail-bend.png)
+
 ## Semantic scenes
 
 A scene is more than a list of drawing commands. Nodes keep their meaning and
@@ -153,6 +172,7 @@ print(scene.inspect("hero", detail="full"))
 print(scene.inspect("hero", detail="full", structured=True))
 print(scene.occupancy("hero"))
 print(scene.validate())
+print(scene.composition())
 ```
 
 Portable outputs use explicit, versioned document envelopes:
@@ -263,7 +283,10 @@ Studio includes:
 - editable semantic handles and dry-run previews;
 - undo, redo, reload, and JSON snapshot export; and
 - structural diffs, changed-node highlighting, pixel-diff overlays, warnings,
-  and solver status.
+  composition feedback, and solver status.
+
+Tag a subject or its group `focal` to measure its framing. Studio's
+Composition guides toggle shows thirds and the focal bounds over the canvas.
 
 Studio edits only the in-memory scene and never rewrites the Python drawing.
 Reloading the source discards session edits and starts a new undo/redo history.
@@ -284,9 +307,12 @@ around drawing files.
 
 ## Documentation
 
+- [Text drawing workspace](docs/text-drawing.md)
 - [Architecture](docs/architecture.md)
 - [Data contracts](docs/contracts.md)
 - [Studio guide](docs/studio.md)
+- [LLM friendly drawing](docs/llm-authoring.md)
+- [Drawing experience audit](docs/drawing-experience-audit.md)
 - [Feature matrix](docs/feature-matrix.md)
 - [Release notes](docs/release-notes-2.0.md)
 

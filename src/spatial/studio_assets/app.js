@@ -27,6 +27,8 @@ const elements = {
   pixelRatio: $("#pixel-ratio"),
   diffToggle: $("#diff-toggle"),
   diffImage: $("#diff-image"),
+  compositionToggle: $("#composition-toggle"),
+  compositionList: $("#composition-list"),
   inspectorTitle: $("#inspector-title"),
   inspectorEmpty: $("#inspector-empty"),
   inspectorContent: $("#inspector-content"),
@@ -70,8 +72,12 @@ async function refresh() {
     elements.undo.disabled = !status.can_undo;
     elements.redo.disabled = !status.can_redo;
     renderDiagnostics();
-    if (!inspection) return;
+    if (!inspection) {
+      renderComposition();
+      return;
+    }
     indexNodes();
+    renderComposition();
     renderTree();
     await refreshSvg();
     if (state.selectedId && state.nodes.has(state.selectedId)) selectNode(state.selectedId);
@@ -152,6 +158,99 @@ async function refreshSvg() {
   installDrag(svg);
   applyRoleFilters();
   highlightSelection();
+  renderCompositionOverlay();
+}
+
+function renderComposition() {
+  const host = elements.compositionList;
+  host.replaceChildren();
+  const report = state.status?.composition;
+  if (!report) {
+    host.textContent = "No scene is available.";
+    return;
+  }
+  const stat = (label, value) => {
+    const row = document.createElement("div");
+    row.className = "composition-stat";
+    const name = document.createElement("span");
+    name.textContent = label;
+    const number = document.createElement("strong");
+    number.textContent = value;
+    row.append(name, number);
+    host.append(row);
+  };
+  const percent = (value) => `${Math.round(value * 100)}%`;
+  if (report.focal) {
+    stat("Focal size", `${percent(report.focal.width_ratio)} × ${percent(report.focal.height_ratio)}`);
+    stat("Focal margins", Object.values(report.focal.margins).map(percent).join(" / "));
+  } else if (report.foreground) {
+    stat("Foreground size", `${percent(report.foreground.width_ratio)} × ${percent(report.foreground.height_ratio)}`);
+  }
+  stat("Fill colors", String(report.palette.length));
+  stat("Line widths", report.stroke_widths.map(String).join(", ") || "None");
+  for (const hint of report.hints) {
+    const entry = document.createElement("div");
+    entry.className = "composition-hint";
+    if (hint.target && state.nodes.has(hint.target)) {
+      const button = document.createElement("button");
+      button.textContent = hint.message;
+      button.addEventListener("click", () => selectNode(hint.target));
+      entry.append(button);
+    } else {
+      entry.textContent = hint.message;
+    }
+    host.append(entry);
+  }
+}
+
+function renderCompositionOverlay() {
+  elements.svgHost.querySelector(".composition-overlay")?.remove();
+  if (!elements.compositionToggle.checked || !state.status?.composition) return;
+  const {width, height} = state.status.composition.canvas;
+  const ns = "http://www.w3.org/2000/svg";
+  const renderedSvg = elements.svgHost.querySelector("svg:not(.composition-overlay)");
+  if (!renderedSvg) return;
+  const overlay = document.createElementNS(ns, "svg");
+  overlay.classList.add("composition-overlay");
+  overlay.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  overlay.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  overlay.setAttribute("aria-hidden", "true");
+  const line = (x1, y1, x2, y2) => {
+    const item = document.createElementNS(ns, "line");
+    for (const [key, value] of Object.entries({x1, y1, x2, y2})) item.setAttribute(key, value);
+    item.setAttribute("stroke", "#35a9d4");
+    item.setAttribute("stroke-width", String(Math.max(width, height) / 900));
+    item.setAttribute("stroke-dasharray", "5 7");
+    item.setAttribute("opacity", ".72");
+    overlay.append(item);
+  };
+  for (const fraction of [1 / 3, 2 / 3]) {
+    line(width * fraction, 0, width * fraction, height);
+    line(0, height * fraction, width, height * fraction);
+  }
+  const bounds = state.status.composition.focal?.bounds;
+  if (bounds) {
+    const box = document.createElementNS(ns, "rect");
+    box.setAttribute("x", bounds[0]);
+    box.setAttribute("y", bounds[1]);
+    box.setAttribute("width", bounds[2] - bounds[0]);
+    box.setAttribute("height", bounds[3] - bounds[1]);
+    box.setAttribute("fill", "none");
+    box.setAttribute("stroke", "#7ce5c4");
+    box.setAttribute("stroke-width", String(Math.max(width, height) / 500));
+    overlay.append(box);
+  }
+  // Keep guide coordinates in the same SVG viewport as the artwork.
+  const hostBounds = elements.svgHost.getBoundingClientRect();
+  const artworkBounds = renderedSvg.getBoundingClientRect();
+  const sourceRatio = width / height;
+  const fittedWidth = Math.min(artworkBounds.width, artworkBounds.height * sourceRatio);
+  const fittedHeight = fittedWidth / sourceRatio;
+  overlay.style.left = `${artworkBounds.left - hostBounds.left + (artworkBounds.width - fittedWidth) / 2}px`;
+  overlay.style.top = `${artworkBounds.top - hostBounds.top + (artworkBounds.height - fittedHeight) / 2}px`;
+  overlay.style.width = `${fittedWidth}px`;
+  overlay.style.height = `${fittedHeight}px`;
+  elements.svgHost.append(overlay);
 }
 
 function selectNode(id) {
@@ -321,6 +420,8 @@ $("#blueprint-mode").addEventListener("click", async () => {
 elements.diffToggle.addEventListener("change", () => {
   elements.diffImage.classList.toggle("visible", elements.diffToggle.checked && Boolean(elements.diffImage.src));
 });
+elements.compositionToggle.addEventListener("change", renderCompositionOverlay);
+window.addEventListener("resize", renderCompositionOverlay);
 elements.undo.addEventListener("click", async () => { await api("/api/undo", {method: "POST"}); await refresh(); });
 elements.redo.addEventListener("click", async () => { await api("/api/redo", {method: "POST"}); await refresh(); });
 $("#reload-button").addEventListener("click", async () => { await api("/api/reload", {method: "POST"}); await refresh(); });

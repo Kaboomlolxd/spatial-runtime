@@ -26,7 +26,7 @@ editable. A finished source file must expose either a module-level `scene` or a
 4. View `render.png` or `render.svg` and `blueprint.svg`. Visual inspection is
    mandatory; successful execution alone is insufficient.
 5. Read `inspection.json` and `feedback.json`. Check warnings, hierarchy,
-   bounds, relationships, occupancy, and requested measurements.
+   bounds, relationships, occupancy, composition, and requested measurements.
 6. Reason from the rendered and inspected current state. Identify the smallest
    semantic change that resolves the observed issue.
 7. Apply targeted edits inside `scene.edit(...)` when changing a live scene.
@@ -39,6 +39,8 @@ editable. A finished source file must expose either a module-level `scene` or a
 Read [references/workflow.md](references/workflow.md) for the full loop and
 acceptance checks. Read [references/api.md](references/api.md) only when choosing
 runtime APIs.
+For model prompting, staged construction, and SVG compatibility direction,
+read [../../docs/llm-authoring.md](../../docs/llm-authoring.md).
 
 ## Construction rules
 
@@ -48,6 +50,11 @@ runtime APIs.
 - Separate `structural`, `detail`, and `guide` roles. Guides do not render.
 - Assign deliberate `z` values to overlapping layers. Rendering is globally
   ordered by `(z, full_id)`; a group does not implicitly offset child layers.
+- Tag the main subject or its group `focal`. Read `feedback.json`'s
+  `composition` object for its bounds, canvas ratios, margins, palette, and
+  advisory hints. Use those measurements to fix scale and framing before
+  adding small detail. A full-canvas filled rectangle is treated as background;
+  other backgrounds can use the `background` tag.
 - Use a deterministic seed for scatter, noise, clusters, and variation.
 - Attach relationships and dependencies explicitly; do not encode meaning only
   in comments.

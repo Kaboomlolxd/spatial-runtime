@@ -1,0 +1,11 @@
+# Separate the glove from the helmet. Its base still overlaps the cuff in x.
+move glove 3 -1
+mark glove tip 43 11
+move wave-marks 1 -4
+
+# Give the smile a clear row above the visor rim.
+erase face y[15,16) x[22,24) x[28,30)
+erase face y[16,18) x[25,29)
+add face y[13,14) x[22,24) x[28,30)
+add face y[15,16) x[24,25) x[27,28)
+add face y[16,17) x[24,28)

@@ -11,6 +11,7 @@
     "scene": {"type": "object"},
     "warnings": {"type": "array"},
     "occupancy": {"type": "string"},
+    "composition": {"type": ["object", "null"]},
     "rendered": {"type": "array"},
     "written": {"type": "array"},
     "affected_nodes": {"type": "array", "items": {"type": "string"}},

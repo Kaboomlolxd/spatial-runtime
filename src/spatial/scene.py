@@ -630,6 +630,11 @@ class Scene:
     def validate(self) -> list[ValidationIssue]:
         return self.inspector.validate()
 
+    def composition(self) -> dict[str, Any]:
+        from .composition import composition_report
+
+        return composition_report(self)
+
     def view(self, targets: str | list[str]) -> SceneView:
         return SceneView(self, [targets] if isinstance(targets, str) else targets)
 

@@ -251,6 +251,7 @@ class ReactiveRunner:
                 else []
             ),
             "occupancy": scene.occupancy() if scene else "",
+            "composition": scene.composition() if scene else None,
             "rendered": list(report.rendered),
             "written": list(report.written),
             "affected_nodes": list(report.affected_nodes),
